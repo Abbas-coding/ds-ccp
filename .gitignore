@@ -47,3 +47,8 @@ Thumbs.db
 # Environment variables & secrets
 .env
 .env.*
+
+# Raw & processed datasets (acquired reproducibly via src/fetch_data.py)
+data/raw/*.csv
+data/processed/*.csv
+
