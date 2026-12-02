@@ -1,0 +1,9 @@
+strategy_id,strategy_label,model,train_rows_used,encoded_features,convergence_warnings,cv_accuracy_mean,cv_accuracy_std,cv_precision_mean,cv_precision_std,cv_recall_mean,cv_recall_std,cv_f1_mean,cv_f1_std,cv_roc_auc_mean,cv_roc_auc_std
+A_domain_zero_standard_consolidated,Domain Zero-Fill + Consolidated Categories + StandardScaler,LogisticRegression,5634,23,0,0.8025,0.0124,0.6541,0.0281,0.5431,0.0411,0.5928,0.0304,0.846,0.0126
+A_domain_zero_standard_consolidated,Domain Zero-Fill + Consolidated Categories + StandardScaler,KNN_k15,5634,23,0,0.7904,0.0082,0.6142,0.0178,0.5659,0.0177,0.5889,0.0153,0.8242,0.0138
+B_median_robust_consolidated,Train-Median Impute + Consolidated Categories + RobustScaler,LogisticRegression,5634,23,0,0.8019,0.0125,0.6525,0.0283,0.5431,0.0425,0.5921,0.031,0.8459,0.0124
+B_median_robust_consolidated,Train-Median Impute + Consolidated Categories + RobustScaler,KNN_k15,5634,23,0,0.7831,0.0061,0.5996,0.0151,0.5518,0.0204,0.5744,0.0118,0.8221,0.0114
+C_drop_missing_standard_raw_cats,Drop Missing Rows + Raw Categories + StandardScaler,LogisticRegression,5626,30,0,0.8038,0.0058,0.6576,0.0199,0.5485,0.0204,0.5976,0.0104,0.8454,0.0053
+C_drop_missing_standard_raw_cats,Drop Missing Rows + Raw Categories + StandardScaler,KNN_k15,5626,30,0,0.7864,0.0047,0.6068,0.0141,0.5599,0.0251,0.5818,0.011,0.8216,0.0052
+D_domain_zero_unscaled_consolidated,Domain Zero-Fill + Consolidated Categories + No Scaling (Control),LogisticRegression,5634,23,4,0.8025,0.0122,0.6543,0.0276,0.5425,0.0414,0.5925,0.0302,0.8461,0.0125
+D_domain_zero_unscaled_consolidated,Domain Zero-Fill + Consolidated Categories + No Scaling (Control),KNN_k15,5634,23,0,0.7824,0.0096,0.6456,0.028,0.3987,0.0279,0.4926,0.0274,0.7824,0.008

@@ -1,0 +1,22 @@
+column,raw_dtype,semantic_type,explicit_nulls,blank_strings,unique_values,sample_or_levels,notes
+customerID,str,Identifier,0,0,7043,"7590-VHVEG, 5575-GNVDE, 3668-QPYBK, 7795-CFOCW, ...",Unique customer account ID (excluded from modeling)
+gender,str,Categorical (Nominal),0,0,2,"Female, Male","Customer gender (Female, Male)"
+SeniorCitizen,int64,"Categorical (Binary, int-encoded)",0,0,2,"0, 1","Whether the customer is a senior citizen (0 = No, 1 = Yes); inconsistent encoding vs Yes/No columns"
+Partner,str,Categorical (Binary),0,0,2,"No, Yes","Whether the customer has a partner (Yes, No)"
+Dependents,str,Categorical (Binary),0,0,2,"No, Yes","Whether the customer has dependents (Yes, No)"
+tenure,int64,Numerical (Discrete),0,0,73,"1, 34, 2, 45, ...",Number of months the customer has stayed with the company
+PhoneService,str,Categorical (Binary),0,0,2,"No, Yes","Whether the customer has phone service (Yes, No)"
+MultipleLines,str,Categorical (Nominal),0,0,3,"No, No phone service, Yes","Multiple phone lines status (Yes, No, No phone service)"
+InternetService,str,Categorical (Nominal),0,0,3,"DSL, Fiber optic, No","Internet service provider type (DSL, Fiber optic, No)"
+OnlineSecurity,str,Categorical (Nominal),0,0,3,"No, No internet service, Yes","Online security add-on (Yes, No, No internet service)"
+OnlineBackup,str,Categorical (Nominal),0,0,3,"No, No internet service, Yes","Online backup add-on (Yes, No, No internet service)"
+DeviceProtection,str,Categorical (Nominal),0,0,3,"No, No internet service, Yes","Device protection add-on (Yes, No, No internet service)"
+TechSupport,str,Categorical (Nominal),0,0,3,"No, No internet service, Yes","Technical support add-on (Yes, No, No internet service)"
+StreamingTV,str,Categorical (Nominal),0,0,3,"No, No internet service, Yes","Streaming TV add-on (Yes, No, No internet service)"
+StreamingMovies,str,Categorical (Nominal),0,0,3,"No, No internet service, Yes","Streaming movies add-on (Yes, No, No internet service)"
+Contract,str,Categorical (Ordinal),0,0,3,"Month-to-month, One year, Two year","Contract term length (Month-to-month, One year, Two year)"
+PaperlessBilling,str,Categorical (Binary),0,0,2,"No, Yes","Whether the customer uses paperless billing (Yes, No)"
+PaymentMethod,str,Categorical (Nominal),0,0,4,"Bank transfer (automatic), Credit card (automatic), Electronic check, Mailed check","Payment method (Electronic check, Mailed check, Bank transfer, Credit card)"
+MonthlyCharges,float64,Numerical (Continuous),0,0,1585,"29.85, 56.95, 53.85, 42.3, ...",Amount charged to the customer monthly (USD)
+TotalCharges,str,"Numerical (Continuous, string-encoded)",0,11,6531,"29.85, 1889.5, 108.15, 1840.75, ...",Total amount charged to the customer (USD); stored as string due to 11 blank whitespace entries
+Churn,str,Target (Binary),0,0,2,"No, Yes","Whether the customer churned within the last month (Yes, No)"

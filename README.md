@@ -17,13 +17,16 @@ Raw data files are excluded from Git tracking and acquired reproducibly using th
 .
 ├── data/
 │   └── raw/                  # Local dataset storage (gitignored CSVs)
-├── notebooks/                # Reproducible analysis & modeling notebooks (upcoming)
+├── notebooks/
+│   └── telco_churn_analysis.ipynb  # End-to-end executed analysis notebook (Run All)
 ├── outputs/
 │   ├── figures/              # Generated EDA & evaluation charts (upcoming)
-│   └── metrics/              # Saved audit & model evaluation tables (upcoming)
+│   └── metrics/              # Saved audit & preprocessing comparison tables
 ├── report/                   # Final PDF report & demo script (upcoming)
 ├── src/
-│   └── fetch_data.py         # Dataset download & SHA-256 verification script
+│   ├── audit.py              # Data quality audit & data dictionary generator
+│   ├── fetch_data.py         # Dataset download & SHA-256 verification script
+│   └── preprocessing.py      # Leakage-safe split & preprocessing comparison pipeline
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -49,11 +52,20 @@ python src/fetch_data.py
 
 Alternatively, download [`Telco-Customer-Churn.csv`](https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv) manually and save it as `data/raw/telco_customer_churn.csv`.
 
+### 3. Run the notebook (primary interactive deliverable)
+
+Open and execute **[`notebooks/telco_churn_analysis.ipynb`](notebooks/telco_churn_analysis.ipynb)** top-to-bottom (`Run All`) using the `.venv` kernel, or execute it headlessly via Python:
+
+```bash
+python -m src.audit
+python -m src.preprocessing
+```
+
 ## Milestones
 
 - [x] Milestone 1: Repository initialization & `.gitignore`
 - [x] Milestone 2: Virtual environment, `requirements.txt`, dataset acquisition & `README.md`
-- [ ] Milestone 3: Data quality audit, train/test split & preprocessing comparison
+- [x] Milestone 3: Data quality audit, train/test split & preprocessing comparison
 - [ ] Milestone 4: Exploratory data analysis & visual evidence
 - [ ] Milestone 5: Baseline modeling (Logistic Regression & KNN) & error analysis
 - [ ] Milestone 6: Notebook polish, PDF report & narrated demo script

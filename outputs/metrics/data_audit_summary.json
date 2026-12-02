@@ -1,0 +1,97 @@
+{
+  "shape": {
+    "rows": 7043,
+    "columns": 21
+  },
+  "duplicates": {
+    "exact_row_duplicates": 0,
+    "duplicate_customer_ids": 0,
+    "duplicate_profiles_excluding_id": 22,
+    "duplicate_feature_profiles_excluding_id_and_churn": 40
+  },
+  "missing_values": {
+    "explicit_nulls_total": 0,
+    "hidden_blank_strings_by_column": {
+      "TotalCharges": 11
+    },
+    "tenure_zero_count": 11,
+    "all_blank_total_charges_have_tenure_zero": true,
+    "blank_total_charges_churn_distribution": {
+      "No": 11
+    }
+  },
+  "type_and_encoding_issues": {
+    "TotalCharges_raw_dtype": "str",
+    "SeniorCitizen_raw_dtype": "int64",
+    "SeniorCitizen_values": [
+      0,
+      1
+    ]
+  },
+  "category_consistency": {
+    "internet_addon_mismatches_vs_InternetService_No": {
+      "OnlineSecurity": 0,
+      "OnlineBackup": 0,
+      "DeviceProtection": 0,
+      "TechSupport": 0,
+      "StreamingTV": 0,
+      "StreamingMovies": 0
+    },
+    "multiple_lines_mismatch_vs_PhoneService_No": 0,
+    "redundant_service_columns_count": 7
+  },
+  "target_distribution": {
+    "counts": {
+      "No": 5174,
+      "Yes": 1869
+    },
+    "percentages": {
+      "No": 73.46,
+      "Yes": 26.54
+    },
+    "majority_to_minority_ratio": 2.77
+  },
+  "numeric_summary": {
+    "tenure": {
+      "non_null_count": 7043,
+      "min": 0.0,
+      "q1": 9.0,
+      "median": 29.0,
+      "mean": 32.37,
+      "q3": 55.0,
+      "max": 72.0,
+      "std": 24.56,
+      "skewness": 0.24,
+      "iqr_outlier_count": 0
+    },
+    "MonthlyCharges": {
+      "non_null_count": 7043,
+      "min": 18.25,
+      "q1": 35.5,
+      "median": 70.35,
+      "mean": 64.76,
+      "q3": 89.85,
+      "max": 118.75,
+      "std": 30.09,
+      "skewness": -0.221,
+      "iqr_outlier_count": 0
+    },
+    "TotalCharges": {
+      "non_null_count": 7032,
+      "min": 18.8,
+      "q1": 401.45,
+      "median": 1397.47,
+      "mean": 2283.3,
+      "q3": 3794.74,
+      "max": 8684.8,
+      "std": 2266.77,
+      "skewness": 0.962,
+      "iqr_outlier_count": 0
+    }
+  },
+  "billing_consistency_check": {
+    "median_abs_diff_total_vs_tenure_x_monthly": 28.65,
+    "max_abs_diff_total_vs_tenure_x_monthly": 373.25,
+    "pct_within_100_usd": 87.59
+  }
+}
