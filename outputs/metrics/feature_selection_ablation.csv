@@ -1,0 +1,9 @@
+feature_subset,model,cv_precision,cv_recall,cv_f1,cv_roc_auc
+All_19_features (23 encoded),LogisticRegression,0.6541,0.5431,0.5928,0.846
+All_19_features (23 encoded),KNN_k31,0.6316,0.5719,0.6001,0.8356
+Drop_collinear_TotalCharges,LogisticRegression,0.652,0.5365,0.5878,0.8448
+Drop_collinear_TotalCharges,KNN_k31,0.6351,0.5746,0.6031,0.8354
+Drop_low_signal_gender,LogisticRegression,0.6549,0.5452,0.5944,0.8463
+Drop_low_signal_gender,KNN_k31,0.6222,0.5605,0.5894,0.8333
+Pruned_no_TotalCharges_gender,LogisticRegression,0.6531,0.5378,0.5891,0.8451
+Pruned_no_TotalCharges_gender,KNN_k31,0.6253,0.5726,0.5974,0.8336

@@ -1,0 +1,5 @@
+model,accuracy,precision,recall,f1_score,roc_auc,pr_auc,TN,FP,FN,TP
+Dummy (Majority Class),0.7346,0.0,0.0,0.0,0.5,0.2654,1035,0,374,0
+Logistic Regression (Default),0.8055,0.6582,0.5561,0.6029,0.8422,0.6351,927,108,166,208
+Logistic Regression (Balanced),0.7402,0.5069,0.7861,0.6164,0.8419,0.6341,749,286,80,294
+KNN (K=31),0.7956,0.6236,0.5802,0.6011,0.8327,0.6186,904,131,157,217

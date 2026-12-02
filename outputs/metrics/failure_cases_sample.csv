@@ -1,0 +1,11 @@
+tenure,Contract,InternetService,OnlineSecurity,TechSupport,PaymentMethod,MonthlyCharges,TotalCharges_filled,prob_lr_default,pred_lr_balanced,pred_knn
+55,Two year,DSL,Yes,Yes,Bank transfer (automatic),57.55,3046.4,0.0054,0,0
+72,Two year,DSL,Yes,Yes,Credit card (automatic),92.45,6440.25,0.0101,0,0
+48,One year,DSL,Yes,Yes,Credit card (automatic),60.35,2896.4,0.0256,0,0
+45,One year,No,No,No,Electronic check,20.4,930.45,0.0306,0,0
+57,One year,DSL,Yes,No,Bank transfer (automatic),70.1,3913.3,0.0401,0,0
+67,Two year,Fiber optic,Yes,Yes,Credit card (automatic),108.75,7156.2,0.0509,0,0
+34,One year,DSL,Yes,Yes,Mailed check,64.4,2088.75,0.0548,0,0
+70,Two year,Fiber optic,No,No,Bank transfer (automatic),98.3,6859.5,0.0576,0,0
+48,Two year,Fiber optic,No,Yes,Mailed check,95.5,4627.85,0.0612,0,0
+70,One year,Fiber optic,Yes,Yes,Credit card (automatic),115.65,7968.85,0.0704,0,0

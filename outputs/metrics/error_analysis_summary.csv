@@ -1,0 +1,5 @@
+outcome,count,median_tenure,median_monthly_charges,median_total_charges,pct_month_to_month,pct_one_or_two_year,pct_fiber_optic,avg_pred_prob
+TP (Caught Churner),208,4.0,79.875,330.04999999999995,100.0,0.0,88.0,0.655
+FN (Missed Churner),166,17.5,60.375,1173.8,72.9,27.1,41.6,0.279
+FP (False Alarm),108,8.0,80.075,604.45,100.0,0.0,89.8,0.624
+TN (Correctly Retained),927,43.0,59.1,1782.4,36.2,63.8,28.5,0.137
