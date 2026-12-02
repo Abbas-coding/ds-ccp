@@ -20,8 +20,8 @@ Raw data files are excluded from Git tracking and acquired reproducibly using th
 ├── notebooks/
 │   └── telco_churn_analysis.ipynb  # End-to-end executed analysis notebook (Run All)
 ├── outputs/
-│   ├── figures/              # Generated EDA & evaluation charts (upcoming)
-│   └── metrics/              # Saved audit & preprocessing comparison tables
+│   ├── figures/              # Saved EDA visualizations (300 DPI PNGs)
+│   └── metrics/              # Saved audit, preprocessing & EDA summary tables
 ├── report/                   # Final PDF report & demo script (upcoming)
 ├── src/
 │   ├── audit.py              # Data quality audit & data dictionary generator
@@ -66,6 +66,6 @@ python -m src.preprocessing
 - [x] Milestone 1: Repository initialization & `.gitignore`
 - [x] Milestone 2: Virtual environment, `requirements.txt`, dataset acquisition & `README.md`
 - [x] Milestone 3: Data quality audit, train/test split & preprocessing comparison
-- [ ] Milestone 4: Exploratory data analysis & visual evidence
+- [x] Milestone 4: Exploratory data analysis & visual evidence
 - [ ] Milestone 5: Baseline modeling (Logistic Regression & KNN) & error analysis
 - [ ] Milestone 6: Notebook polish, PDF report & narrated demo script

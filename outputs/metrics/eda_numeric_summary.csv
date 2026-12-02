@@ -1,0 +1,10 @@
+feature,group,count,mean,median,std,q1,q3,iqr,skewness,within_group_iqr_outliers
+tenure,Overall,7043,32.37,29.0,24.56,9.0,55.0,46.0,0.24,0
+tenure,Retained (No),5174,37.57,38.0,24.11,15.0,61.0,46.0,-0.032,0
+tenure,Churned (Yes),1869,17.98,10.0,19.53,2.0,29.0,27.0,1.149,23
+MonthlyCharges,Overall,7043,64.76,70.35,30.09,35.5,89.85,54.35,-0.221,0
+MonthlyCharges,Retained (No),5174,61.27,64.43,31.09,25.1,88.4,63.3,-0.025,0
+MonthlyCharges,Churned (Yes),1869,74.44,79.65,24.67,56.15,94.2,38.05,-0.729,0
+TotalCharges,Overall,7043,2279.73,1394.55,2266.79,398.55,3786.6,3388.05,0.963,0
+TotalCharges,Retained (No),5174,2549.91,1679.53,2329.95,572.9,4262.85,3689.95,0.808,0
+TotalCharges,Churned (Yes),1869,1531.8,703.55,1890.82,134.5,2331.3,2196.8,1.511,109
