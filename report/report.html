@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CSC-487 CCP Report — Telecom Customer Churn Analysis &amp; Baseline Prediction</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 13mm 14mm 13mm;
+      @top-right {
+        content: "CSC-487 Complex Computing Problem | Telecom Customer Churn";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "Bahria University, Karachi Campus — BSCS Semester 6 (Fall 2026)";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #334155;
+      }
+    }
+    @page :first {
+      @top-right { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.8pt;
+      line-height: 1.38;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header / Banner */
+    .report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .report-header .kicker {
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .report-header h1 {
+      font-size: 15.5pt;
+      line-height: 1.2;
+      margin: 0 0 6px 0;
+      font-weight: 700;
+      color: #ffffff;
+      border: none;
+      padding: 0;
+    }
+    .report-header .subtitle {
+      font-size: 8.6pt;
+      color: #e2e8f0;
+      margin: 0 0 10px 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 12px;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 7.9pt;
+    }
+    .meta-grid div strong {
+      color: #bfdbfe;
+      display: block;
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .meta-grid a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Headings */
+    h2 {
+      font-size: 11.2pt;
+      color: #0f172a;
+      border-bottom: 1.6px solid #1d4ed8;
+      padding-bottom: 2px;
+      margin: 11px 0 6px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 9.5pt;
+      color: #1e3a5f;
+      margin: 8px 0 4px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    p {
+      margin: 0 0 5.5px 0;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 0 0 6px 0;
+      padding-left: 16px;
+    }
+    li {
+      margin-bottom: 2.5px;
+    }
+
+    /* Callout & KPI cards */
+    .callout {
+      background: #f8fafc;
+      border-left: 3px solid #2563eb;
+      padding: 6px 9px;
+      border-radius: 0 4px 4px 0;
+      margin: 6px 0;
+      font-size: 8.4pt;
+      break-inside: avoid;
+    }
+    .callout.warn {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+    .callout.alert {
+      background: #fef2f2;
+      border-left-color: #dc2626;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 7px 0 9px 0;
+      break-inside: avoid;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #1d4ed8;
+      border-radius: 4px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .kpi-card.red { border-top-color: #dc2626; }
+    .kpi-card.green { border-top-color: #059669; }
+    .kpi-card.purple { border-top-color: #7c3aed; }
+    .kpi-card .val {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .kpi-card .lbl {
+      font-size: 7.2pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px 0;
+      font-size: 7.8pt;
+      break-inside: avoid;
+    }
+    th {
+      background: #1e3a5f;
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 4px 6px;
+      border: 1px solid #1e3a5f;
+    }
+    td {
+      padding: 3.5px 6px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tr.highlight td {
+      background: #eff6ff;
+      font-weight: 600;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Figures */
+    figure {
+      margin: 6px 0 8px 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 2px;
+      background: #ffffff;
+    }
+    figcaption {
+      font-size: 7.6pt;
+      color: #475569;
+      margin-top: 3px;
+      text-align: left;
+    }
+
+    .fig-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: start;
+      margin: 5px 0 7px 0;
+      break-inside: avoid;
+    }
+    .fig-grid-2 figure {
+      margin: 0;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 4px 0 6px 0;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    code {
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 7.8pt;
+      background: #f1f5f9;
+      padding: 0.5px 3px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    .refs ol {
+      font-size: 7.9pt;
+      line-height: 1.35;
+    }
+    .refs li {
+      margin-bottom: 3.5px;
+    }
+    .workflow-wrap {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px;
+      background: #ffffff;
+      margin: 6px 0 8px 0;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== COVER / HEADER ======================== -->
+  <div class="report-header">
+    <div class="kicker">CSC-487 Introduction to Data Science &bull; Assignment No. 2 (Complex Computing Problem) &bull; Bahria University, Karachi Campus</div>
+    <h1>Evidence-Based Telecom Customer Churn Analysis &amp; Reproducible Baseline Prediction</h1>
+    <div class="subtitle">Data Quality Audit, Leakage-Safe Preprocessing Comparison, Exploratory Visual Evidence, and Interpretable Classification Baselines on IBM Telco Customer Churn</div>
+    <div class="meta-grid">
+      <div><strong>Student / Class</strong>[Your Name] ([Enrollment ID])<br />BSCS Semester 6 (Fall 2026)</div>
+      <div><strong>Course Instructor</strong>Soomal Fatima<br />Department of Computer Science</div>
+      <div><strong>Submission Links</strong>GitHub: <a href="https://github.com/Abbas-coding/ds-ccp">github.com/Abbas-coding/ds-ccp</a><br />Demo Video: [Insert 3–5 min Video Link]</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="val">7,043 &times; 21</div>
+      <div class="lbl">Accounts &times; Attributes (IBM Telco)</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="val">26.54%</div>
+      <div class="lbl">Minority Churn Rate (2.77 : 1)</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="val">0.8422</div>
+      <div class="lbl">Held-Out Test ROC-AUC (LogReg)</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="val">78.61%</div>
+      <div class="lbl">Balanced LogReg Churn Recall (F1 0.616)</div>
+    </div>
+  </div>
+
+  <!-- ======================== RESEARCH TASK ======================== -->
+  <h2>1. Background Review &amp; Research Foundation</h2>
+
+  <h3>1.1 The Telecom Churn Business Problem</h3>
+  <p>Customer churn—the rate at which subscribers cancel or fail to renew telecom services—represents a primary revenue-erosion risk in saturated wireless and broadband markets. Because subscriber acquisition costs (advertising, onboarding subsidies, hardware incentives) substantially exceed retention incentives, retaining an existing customer is typically far more economical than replacing one. However, telecom operators often rely on lagging aggregate reports or ad-hoc heuristics that neither quantify individual churn risk nor explain underlying service drivers. Management therefore requires a <strong>transparent, reproducible baseline system</strong> capable of auditing noisy records, ranking at-risk accounts reliably, and translating statistical patterns into testable retention interventions—not merely an opaque high accuracy figure.</p>
+
+  <h3>1.2 Data Science Workflow Stages &amp; Python Ecosystem</h3>
+  <p>Structured data science initiatives follow iterative lifecycle models such as <strong>CRISP-DM</strong> (Chapman et al., 2000), progressing through six linked phases: (1) <em>Business &amp; Problem Understanding</em>, (2) <em>Data Acquisition &amp; Quality Auditing</em>, (3) <em>Exploratory Data Analysis (EDA)</em>, (4) <em>Leakage-Safe Data Preparation</em>, (5) <em>Baseline Modeling &amp; Validation</em>, and (6) <em>Interpretation, Trade-off Analysis &amp; Actionable Recommendation</em>. Python is the standard environment for reproducible tabular analytics because its modular open-source stack covers every stage transparently: <code>Pandas</code> and <code>NumPy</code> for schema inspection, vectorised cleaning, and descriptive summaries; <code>Matplotlib</code> and <code>Seaborn</code> for publication-grade statistical graphics; <code>scikit-learn</code> (Pedregosa et al., 2011) for leak-free <code>Pipeline</code>/<code>ColumnTransformer</code> preprocessing, cross-validation, and baseline classifiers; and <code>Jupyter Notebook</code> for unified code, output, and narrative verification.</p>
+
+  <h3>1.3 Descriptive vs. Inferential Analysis (and Causal Boundaries)</h3>
+  <p>A core methodological distinction separates <strong>descriptive analysis</strong> from <strong>inferential analysis</strong> (James et al., 2021). Descriptive analysis summarizes properties of the <em>observed sample</em> using location measures (mean, median), dispersion (standard deviation, IQR), frequency tables, and visualizations without generalizing beyond the dataset. Inferential analysis uses probability models, confidence intervals, hypothesis tests, or held-out generalization metrics to draw conclusions about an underlying <em>population</em> or unseen future accounts while quantifying sampling uncertainty. Crucially, neither descriptive plots nor observational predictive models automatically establish <strong>causation</strong>: a feature strongly correlated with churn (e.g., <code>Electronic check</code> billing) may reflect customer self-selection or unobserved confounders rather than a direct causal trigger. Causal claims require randomized experiments (A/B tests) or quasi-experimental identification.</p>
+
+  <h3>1.4 Why Imbalanced Classification Needs More Than Accuracy</h3>
+  <p>In churn datasets, retained accounts substantially outnumber churners (here, 73.46% vs. 26.54%). Under class imbalance, overall accuracy is dominated by the majority class and masks minority-class failure (He &amp; Garcia, 2009; Chawla et al., 2002). A trivial majority-class classifier that flags <em>zero</em> customers as churn risks achieves <strong>73.46% accuracy</strong> yet delivers <strong>0.0% recall</strong> and zero business value. Rigorous evaluation therefore requires confusion-matrix decomposition alongside minority-class <strong>Precision</strong> (share of flagged accounts that truly churn), <strong>Recall / Sensitivity</strong> (share of actual churners caught), <strong>F1-score</strong> (harmonic mean balancing precision and recall), <strong>ROC-AUC</strong> (threshold-free ranking discrimination), and <strong>PR-AUC</strong> (precision-recall area, which is especially informative when the positive class is scarce; Saito &amp; Rehmsmeier, 2015).</p>
+
+  <h3>1.5 Dataset Selection &amp; Licensing Justification</h3>
+  <p>We select the publicly accessible <strong>IBM Telco Customer Churn</strong> dataset (<code>Telco-Customer-Churn.csv</code>), published in IBM's official repository <code>IBM/telco-customer-churn-on-icp4d</code> under the <strong>Apache License 2.0</strong> for educational and analytical demonstration (IBM Corporation). It provides an ideal testbed for this CCP: (1) a clear, unambiguous binary <code>Churn</code> target across <code>7,043</code> customer accounts; (2) <code>21</code> mixed numerical and categorical attributes spanning demographics, tenure, subscribed services, contract terms, and billing; (3) authentic data-quality defects including whitespace-encoded missing strings, mixed binary encodings, and collinear service categories; and (4) realistic <code>2.77:1</code> class imbalance. Raw CSV files are excluded from Git and fetched reproducibly via <code>src/fetch_data.py</code> with SHA-256 verification.</p>
+
+  <!-- ======================== MODULE 1 ======================== -->
+  <h2>2. Problem Definition, Attribute Reasoning &amp; Workflow (Module 1)</h2>
+
+  <p><strong>Objective &amp; Framing:</strong> Predict whether an active telecom subscriber will churn within the next billing cycle (<code>Churn = 1</code> for <code>Yes</code>, <code>0</code> for <code>No</code>), while identifying high-risk segments and quantifying error trade-offs. The <strong>unit of observation</strong> is one individual customer account (<code>customerID</code>). Because retention interventions carry asymmetric business costs, classification errors are not equivalent:</p>
+  <ul>
+    <li><strong>False Negative (FN — Missed Churner):</strong> High cost. The subscriber leaves without outreach, forfeiting recurring revenue (median churner pays <code>$79.65/month</code>, ~<code>$956/year</code>) plus customer re-acquisition costs.</li>
+    <li><strong>False Positive (FP — False Alarm):</strong> Lower, bounded cost. A loyal customer receives an unnecessary retention offer (e.g., modest discount or automated outreach email) or consumes call-center capacity.</li>
+  </ul>
+
+  <div class="workflow-wrap">
+    <svg viewBox="0 0 860 155" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+      </defs>
+      <!-- Leakage Boundary Banner -->
+      <rect x="372" y="4" width="482" height="145" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="613" y="18" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1d4ed8">LEAKAGE-SAFE BOUNDARY (Fit Imputers, Encoders, Scalers &amp; K Strictly on 80% Train Split)</text>
+
+      <!-- Stage 1 -->
+      <rect x="6" y="30" width="108" height="106" rx="5" fill="#0f172a"/>
+      <text x="60" y="47" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#93c5fd">1. Framing &amp; Fetch</text>
+      <text x="60" y="63" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">Define target, costs,</text>
+      <text x="60" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">SHA-256 download</text>
+      <rect x="16" y="95" width="88" height="30" rx="3" fill="#1e293b"/>
+      <text x="60" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#cbd5e1">src/fetch_data.py</text>
+      <text x="60" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#cbd5e1">IBM Apache-2.0</text>
+      <line x1="114" y1="83" x2="128" y2="83" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Stage 2 -->
+      <rect x="130" y="30" width="108" height="106" rx="5" fill="#1e3a5f"/>
+      <text x="184" y="47" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#bfdbfe">2. Quality Audit</text>
+      <text x="184" y="63" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">Duplicates, blanks,</text>
+      <text x="184" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">types &amp; redundancy</text>
+      <rect x="140" y="95" width="88" height="30" rx="3" fill="#172554"/>
+      <text x="184" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#cbd5e1">Pandas / audit.py</text>
+      <text x="184" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#cbd5e1">data_dictionary</text>
+      <line x1="238" y1="83" x2="252" y2="83" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Stage 3 -->
+      <rect x="254" y="30" width="108" height="106" rx="5" fill="#0369a1"/>
+      <text x="308" y="47" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#e0f2fe">3. Visual EDA</text>
+      <text x="308" y="63" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">Hypotheses H1–H3,</text>
+      <text x="308" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">6 charts &amp; stats</text>
+      <rect x="264" y="95" width="88" height="30" rx="3" fill="#0c4a6e"/>
+      <text x="308" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#cbd5e1">Matplotlib/Seaborn</text>
+      <text x="308" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#cbd5e1">Figures 1–6</text>
+      <line x1="362" y1="83" x2="378" y2="83" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Stage 4 -->
+      <rect x="380" y="30" width="108" height="106" rx="5" fill="#1d4ed8"/>
+      <text x="434" y="47" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#dbeafe">4. Split &amp; Prep</text>
+      <text x="434" y="63" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">Stratified 80/20,</text>
+      <text x="434" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">compare 4 pipelines</text>
+      <rect x="390" y="95" width="88" height="30" rx="3" fill="#1e40af"/>
+      <text x="434" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#e2e8f0">ColumnTransformer</text>
+      <text x="434" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#e2e8f0">5-Fold Train CV</text>
+      <line x1="488" y1="83" x2="502" y2="83" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Stage 5 -->
+      <rect x="504" y="30" width="108" height="106" rx="5" fill="#6d28d9"/>
+      <text x="558" y="47" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#ede9fe">5. Model &amp; Tune</text>
+      <text x="558" y="63" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">LogReg (Def/Bal),</text>
+      <text x="558" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">KNN K-sweep (K=31)</text>
+      <rect x="514" y="95" width="88" height="30" rx="3" fill="#5b21b6"/>
+      <text x="558" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#e2e8f0">scikit-learn</text>
+      <text x="558" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#e2e8f0">Feature Ablation</text>
+      <line x1="612" y1="83" x2="626" y2="83" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Stage 6 -->
+      <rect x="628" y="30" width="104" height="106" rx="5" fill="#047857"/>
+      <text x="680" y="47" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#d1fae5">6. Test Eval</text>
+      <text x="680" y="63" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">Single 20% holdout</text>
+      <text x="680" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">(N=1,409): CM, F1, AUC</text>
+      <rect x="636" y="95" width="88" height="30" rx="3" fill="#065f46"/>
+      <text x="680" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#e2e8f0">Figures 7–9</text>
+      <text x="680" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#e2e8f0">Error Inspection</text>
+      <line x1="732" y1="83" x2="746" y2="83" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Stage 7 -->
+      <rect x="748" y="30" width="100" height="106" rx="5" fill="#b45309"/>
+      <text x="798" y="47" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fef3c7">7. Decisions</text>
+      <text x="798" y="63" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">Failure cases, RCT</text>
+      <text x="798" y="74" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" fill="#f8fafc">pilots &amp; Run All</text>
+      <rect x="756" y="95" width="84" height="30" rx="3" fill="#92400e"/>
+      <text x="798" y="108" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#fef3c7">Jupyter + PDF</text>
+      <text x="798" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#fef3c7">Demo Video</text>
+    </svg>
+    <div style="font-size:7.5pt; color:#475569; margin-top:3px;"><strong>Figure 0:</strong> End-to-end reproducible data science workflow implemented in <code>notebooks/telco_churn_analysis.ipynb</code>, enforcing a strict leakage boundary before any learned transformation or hyperparameter selection.</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Attribute Group</th>
+        <th style="width:40%;">Columns (21 Total)</th>
+        <th style="width:17%;">Raw / Semantic Type</th>
+        <th style="width:23%;">Modeling &amp; Audit Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Identifier (1)</strong></td><td><code>customerID</code></td><td>String / Unique ID</td><td>7,043 unique IDs; excluded from features.</td></tr>
+      <tr><td><strong>Demographics (4)</strong></td><td><code>gender</code>, <code>SeniorCitizen</code>, <code>Partner</code>, <code>Dependents</code></td><td>3 str, 1 int64 / Binary</td><td><code>SeniorCitizen</code> coded <code>0/1</code>; harmonized to <code>No/Yes</code>.</td></tr>
+      <tr><td><strong>Tenure &amp; Billing (3)</strong></td><td><code>tenure</code>, <code>MonthlyCharges</code>, <code>TotalCharges</code></td><td>int64, float64, <strong>str</strong> / Numeric</td><td><code>TotalCharges</code> has 11 blanks (all <code>tenure=0</code>).</td></tr>
+      <tr><td><strong>Services (9)</strong></td><td><code>PhoneService</code>, <code>MultipleLines</code>, <code>InternetService</code>, + 6 internet add-ons</td><td>str / Nominal (2–3 levels)</td><td>7 columns repeat <code>No internet/phone service</code> (0 mismatches).</td></tr>
+      <tr><td><strong>Contract &amp; Pay (3)</strong></td><td><code>Contract</code>, <code>PaperlessBilling</code>, <code>PaymentMethod</code></td><td>str / Ordinal &amp; Nominal</td><td>Primary risk segmentation attributes.</td></tr>
+      <tr class="highlight"><td><strong>Target (1)</strong></td><td><code>Churn</code></td><td>str / Binary Target</td><td>5,174 No (73.46%) vs. 1,869 Yes (26.54%).</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ======================== MODULE 2 ======================== -->
+  <h2>3. Statistical &amp; EDA Reasoning (Module 2)</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>3.1 Distributional &amp; Quality Principles</h3>
+      <ul>
+        <li><strong>Mean vs. Median &amp; Spread:</strong> On symmetric data, mean and standard deviation summarize center and spread. On skewed variables such as <code>TotalCharges</code> (skew = <code>0.963</code>; mean <code>$2,279.73</code> vs. median <code>$1,394.55</code>), the <strong>median</strong> and <strong>IQR</strong> resist right-tail pull.</li>
+        <li><strong>Global vs. Within-Class Outliers:</strong> Zero observations violate Tukey's <code>1.5&times;IQR</code> fence globally, yet stratifying by <code>Churn</code> reveals <code>109</code> high-spend and <code>23</code> long-tenure churner outliers—genuine high-value departures that must <em>not</em> be clipped.</li>
+        <li><strong>Missingness Mechanisms:</strong> Missing entries may be MCAR, MAR, or MNAR. Here, all <code>11</code> blank <code>TotalCharges</code> entries occur exclusively at <code>tenure = 0</code> (structural MAR/domain zero), making blind median imputation invalid.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>3.2 Competing Hypotheses &amp; Leakage Risks</h3>
+      <ul>
+        <li><strong>H1 (Commitment &amp; Early Tenure):</strong> Month-to-month and first-year accounts churn at much higher rates than multi-year contracts.</li>
+        <li><strong>H2 (Price &amp; Fiber Optic Dissatisfaction):</strong> Higher <code>MonthlyCharges</code> and <code>Fiber optic</code> service elevate churn even within longer contracts.</li>
+        <li><strong>H3 (Billing Friction &amp; Stickiness):</strong> Manual <code>Electronic check</code> billing and absence of <code>TechSupport</code>/<code>OnlineSecurity</code> align with elevated churn.</li>
+        <li><strong>Leakage &amp; Imbalance Traps:</strong> Fitting scalers, imputers, or encoders on the full dataset leaks test-set distribution parameters into training folds, inflating CV scores. Likewise, optimizing accuracy under <code>2.77:1</code> imbalance biases models toward predicting <code>No</code>, silently missing minority churners.</li>
+      </ul>
+    </div>
+  </div>
+  <p><strong>What Plots Can and Cannot Establish:</strong> Exploratory charts reliably establish distributional shifts, class imbalance, multicollinearity (<code>tenure</code>–<code>TotalCharges</code>, <code>r = 0.83</code>), and multi-factor risk concentrations. They <em>cannot</em> establish causal efficacy—for instance, whether forcing electronic-check users onto autopay would reduce churn or merely reflect underlying customer stability.</p>
+
+  <!-- ======================== MODULE 3 ======================== -->
+  <h2 class="page-break">4. Data Quality Investigation &amp; Leakage-Safe Preparation (Module 3)</h2>
+
+  <h3>4.1 Executable Pandas Data Quality Audit</h3>
+  <p>Running our programmatic audit (<code>notebooks/telco_churn_analysis.ipynb</code> Section 2 &amp; <code>src/audit.py</code>) uncovered five concrete findings:</p>
+  <ol>
+    <li><strong>Hidden Whitespace Missingness (Structural):</strong> Zero explicit <code>NaN</code> values existed, but stripping strings revealed <strong>11 whitespace-only cells (<code>" "</code>)</strong> in <code>TotalCharges</code> (<code>0.16%</code>), forcing a string dtype. All 11 match <code>tenure == 0</code> 1-to-1 and all 11 have <code>Churn == "No"</code> (newly onboarded accounts prior to first billing).</li>
+    <li><strong>Duplicates vs. Legitimate Identical Plans:</strong> Exact full-row duplicates = <code>0</code>; duplicate <code>customerID</code>s = <code>0</code>. Ignoring <code>customerID</code> yields <code>22</code> identical profiles (<code>40</code> ignoring <code>Churn</code>)—predominantly <code>tenure = 1</code>, basic <code>~$20/mo</code> phone-only accounts. These are distinct subscribers on identical tariffs, so we retain them; notably, the <code>18</code> feature-identical pairs with opposite churn labels confirm <strong>irreducible label noise</strong> from unobserved variables.</li>
+    <li><strong>Type &amp; Encoding Inconsistencies:</strong> <code>SeniorCitizen</code> is stored as integer <code>0/1</code> unlike all other binary indicators (<code>No/Yes</code>); we harmonize it deterministically to <code>No/Yes</code>.</li>
+    <li><strong>Exact Category Redundancy:</strong> Across six internet add-on columns (<code>OnlineSecurity</code>, <code>OnlineBackup</code>, <code>DeviceProtection</code>, <code>TechSupport</code>, <code>StreamingTV</code>, <code>StreamingMovies</code>) and <code>MultipleLines</code>, the levels <code>"No internet service"</code> and <code>"No phone service"</code> have <strong>0 mismatches</strong> with <code>InternetService == "No"</code> and <code>PhoneService == "No"</code>. Consolidating them into <code>"No"</code> removes <strong>7 collinear dummy columns</strong> (reducing <code>30 &rarr; 23</code> encoded features) without information loss.</li>
+    <li><strong>Billing Sanity Check:</strong> Comparing <code>TotalCharges</code> against <code>tenure &times; MonthlyCharges</code> gives a median absolute discrepancy of <code>$28.65</code> (<code>87.59%</code> within <code>$100</code>, max <code>$373.25</code>), consistent with minor mid-tenure plan adjustments rather than corrupted billing records.</li>
+  </ol>
+
+  <h3>4.2 Train/Test Split &amp; Controlled Preprocessing Comparison</h3>
+  <p>Only strictly stateless row-level operations (dropping <code>customerID</code>, coercing <code>TotalCharges</code> blanks to <code>NaN</code>, harmonizing <code>SeniorCitizen</code>) occur before splitting. We then perform a <strong>stratified 80/20 split</strong> (<code>random_state=42</code>): <strong>5,634 training rows</strong> (<code>26.54%</code> churn, <code>8</code> missing <code>TotalCharges</code>) and <strong>1,409 held-out test rows</strong> (<code>26.54%</code> churn, <code>3</code> missing <code>TotalCharges</code>). All learned transformers (imputers, scalers, encoders) are encapsulated in <code>scikit-learn</code> <code>ColumnTransformer</code> + <code>Pipeline</code> objects and compared across <strong>four defensible strategies</strong> via <strong>5-fold Stratified CV strictly on the training split</strong> (leaving <code>X_test</code> completely untouched):</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%;">Preprocessing Strategy (5-Fold Train CV)</th>
+        <th style="width:14%;">Baseline Model</th>
+        <th class="num" style="width:7%;">Rows</th>
+        <th class="num" style="width:7%;">Feats</th>
+        <th class="num" style="width:7%;">Warn</th>
+        <th class="num" style="width:7%;">Acc</th>
+        <th class="num" style="width:7%;">Prec</th>
+        <th class="num" style="width:7%;">Rec</th>
+        <th class="num" style="width:7%;">F1</th>
+        <th class="num" style="width:7%;">AUC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight">
+        <td><strong>A. Domain Zero-Fill + Consolidated + StandardScaler</strong></td>
+        <td>LogReg / KNN-15</td>
+        <td class="num">5,634</td>
+        <td class="num">23</td>
+        <td class="num">0 / 0</td>
+        <td class="num">.8025 / .7904</td>
+        <td class="num">.6541 / .6142</td>
+        <td class="num">.5431 / .5659</td>
+        <td class="num">.5928 / <strong>.5889</strong></td>
+        <td class="num"><strong>.8460</strong> / <strong>.8242</strong></td>
+      </tr>
+      <tr>
+        <td>B. Train-Median Impute + Consolidated + RobustScaler</td>
+        <td>LogReg / KNN-15</td>
+        <td class="num">5,634</td>
+        <td class="num">23</td>
+        <td class="num">0 / 0</td>
+        <td class="num">.8019 / .7831</td>
+        <td class="num">.6525 / .5996</td>
+        <td class="num">.5431 / .5518</td>
+        <td class="num">.5921 / .5744</td>
+        <td class="num">.8459 / .8221</td>
+      </tr>
+      <tr>
+        <td>C. Drop Missing (11) + Raw Categories + StandardScaler</td>
+        <td>LogReg / KNN-15</td>
+        <td class="num">5,626</td>
+        <td class="num">30</td>
+        <td class="num">0 / 0</td>
+        <td class="num">.8038 / .7864</td>
+        <td class="num">.6576 / .6068</td>
+        <td class="num">.5485 / .5599</td>
+        <td class="num">.5976 / .5818</td>
+        <td class="num">.8454 / .8216</td>
+      </tr>
+      <tr>
+        <td>D. Domain Zero-Fill + Consolidated + <em>No Scaling (Control)</em></td>
+        <td>LogReg / KNN-15</td>
+        <td class="num">5,634</td>
+        <td class="num">23</td>
+        <td class="num"><strong>4</strong> / 0</td>
+        <td class="num">.8025 / .7824</td>
+        <td class="num">.6543 / .6456</td>
+        <td class="num">.5425 / <strong>.3987</strong></td>
+        <td class="num">.5925 / <strong>.4926</strong></td>
+        <td class="num">.8461 / <strong>.7824</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Preprocessing Decision (Strategy A Selected):</strong> Strategy A retains all <code>5,634</code> training accounts (and all <code>1,409</code> test accounts including the 3 <code>tenure=0</code> signups) with physically valid <code>$0.00</code> spend rather than Strategy B's impossible <code>~$1,397</code> median fill; eliminates 7 collinear dummy columns while improving KNN CV F1 (<code>0.5818 &rarr; 0.5889</code>) and LogReg ROC-AUC (<code>0.8454 &rarr; 0.8460</code>) over Strategy C; and compared with unscaled Strategy D, prevents a <strong>16.7 percentage-point collapse in KNN recall</strong> (<code>0.5659 &rarr; 0.3987</code>, as raw <code>TotalCharges</code> up to <code>$8,684</code> dominates Euclidean distance) and resolves <strong>4/5 L-BFGS convergence warnings</strong> in Logistic Regression.
+  </div>
+
+  <!-- ======================== MODULE 4 ======================== -->
+  <h2>5. Exploratory Data Analysis &amp; Visual Evidence (Module 4)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Group</th>
+        <th class="num">Count</th>
+        <th class="num">Mean</th>
+        <th class="num">Median</th>
+        <th class="num">Std Dev</th>
+        <th class="num">Q1</th>
+        <th class="num">Q3</th>
+        <th class="num">IQR</th>
+        <th class="num">Skew</th>
+        <th class="num">IQR Outliers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>tenure</code> (mo)</td><td>Overall / Retained / <strong>Churned</strong></td><td class="num">7043 / 5174 / 1869</td><td class="num">32.37 / 37.57 / <strong>17.98</strong></td><td class="num">29.0 / 38.0 / <strong>10.0</strong></td><td class="num">24.56 / 24.11 / 19.53</td><td class="num">9 / 15 / 2</td><td class="num">55 / 61 / 29</td><td class="num">46 / 46 / 27</td><td class="num">+0.24 / -0.03 / +1.15</td><td class="num">0 / 0 / <strong>23</strong></td></tr>
+      <tr><td><code>MonthlyCharges</code> ($)</td><td>Overall / Retained / <strong>Churned</strong></td><td class="num">7043 / 5174 / 1869</td><td class="num">64.76 / 61.27 / <strong>74.44</strong></td><td class="num">70.35 / 64.43 / <strong>79.65</strong></td><td class="num">30.09 / 31.09 / 24.67</td><td class="num">35.5 / 25.1 / 56.2</td><td class="num">89.9 / 88.4 / 94.2</td><td class="num">54.4 / 63.3 / 38.1</td><td class="num">-0.22 / -0.03 / -0.73</td><td class="num">0 / 0 / 0</td></tr>
+      <tr><td><code>TotalCharges</code> ($)</td><td>Overall / Retained / <strong>Churned</strong></td><td class="num">7043 / 5174 / 1869</td><td class="num">2280 / 2550 / <strong>1532</strong></td><td class="num">1395 / 1680 / <strong>704</strong></td><td class="num">2267 / 2330 / 1891</td><td class="num">399 / 573 / 135</td><td class="num">3787 / 4263 / 2331</td><td class="num">3388 / 3690 / 2197</td><td class="num">+0.96 / +0.81 / +1.51</td><td class="num">0 / 0 / <strong>109</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig-grid-2">
+    <figure>
+      <img src="../outputs/figures/fig1_target_distribution.png" alt="Figure 1: Target Class Distribution" />
+      <figcaption><strong>Figure 1:</strong> Target distribution showing 2.77:1 imbalance (73.46% No vs. 26.54% Yes) and the 73.46% majority-accuracy trap.</figcaption>
+    </figure>
+    <figure>
+      <img src="../outputs/figures/fig6_interaction_contract_internet.png" alt="Figure 6: Contract x InternetService Interaction" />
+      <figcaption><strong>Figure 6:</strong> Contract &times; Internet interaction: Fiber optic churn exceeds DSL in every contract tier, peaking at 54.6% on Month-to-month (n=2,128).</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="../outputs/figures/fig2_numeric_distributions.png" alt="Figure 2: Numeric Feature Distributions" />
+    <figcaption><strong>Figure 2:</strong> Stratified numeric distributions. Churners exhibit much shorter median tenure (10 vs. 38 mo) and higher median monthly bills ($79.65 vs. $64.43), yet lower total spend ($703.55 vs. $1,679.53) due to early exit.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../outputs/figures/fig3_categorical_churn_rates.png" alt="Figure 3: Categorical Churn Comparison" style="max-height:112mm;" />
+    <figcaption><strong>Figure 3:</strong> Categorical churn comparisons against the 26.5% overall baseline. Churn concentrates in Month-to-month contracts (42.7%), Fiber optic internet (41.9%), Electronic check payments (45.3%), and accounts lacking TechSupport (31.2% vs. 15.2%).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../outputs/figures/fig4_outlier_assessment.png" alt="Figure 4: Outlier Assessment" style="max-height:66mm;" />
+    <figcaption><strong>Figure 4:</strong> Boxplot spread &amp; outlier audit. Global IQR outliers equal zero, but stratifying by Churn exposes 109 high-<code>TotalCharges</code> and 23 high-<code>tenure</code> churners—proving high-value loyal subscribers still defect.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../outputs/figures/fig5_feature_relationships.png" alt="Figure 5: Feature Relationships" style="max-height:76mm;" />
+    <figcaption><strong>Figure 5:</strong> Left: Correlation matrix confirming severe collinearity between <code>tenure</code> and <code>TotalCharges</code> (r = 0.83) and <code>MonthlyCharges</code>–<code>TotalCharges</code> (r = 0.65). Right: Bivariate scatter revealing intense churn concentration among short-tenure (&le;18 mo), high-bill (&ge;$70) subscribers.</figcaption>
+  </figure>
+
+  <p><strong>Synthesis of Visual Evidence (Without Conflating Correlation &amp; Causation):</strong> All three hypotheses receive strong observational support: early-tenure month-to-month subscribers drive the majority of churn (<strong>H1</strong>), Fiber optic churn remains 2&times;–3.8&times; higher than DSL even within 1-year (<code>19.3%</code> vs. <code>9.3%</code>) and 2-year (<code>7.2%</code> vs. <code>1.9%</code>) contracts (<strong>H2</strong>), and Electronic check users (<code>45.3%</code>) as well as customers without <code>TechSupport</code> (<code>31.2%</code>) or <code>OnlineSecurity</code> (<code>31.3%</code> vs. <code>14.6%</code>) show sharply higher churn (<strong>H3</strong>). Nevertheless, self-selection (e.g., tentative customers avoiding 2-year commitments or autopay) remains a plausible confounder, preventing direct causal claims from EDA alone.</p>
+
+  <!-- ======================== MODULE 5 ======================== -->
+  <h2>6. Predictive Modeling &amp; Held-Out Test Evaluation (Module 5)</h2>
+
+  <h3>6.1 Feature Selection Ablation &amp; KNN Hyperparameter (<code>K</code>) Selection</h3>
+  <p>Using Strategy A strictly on 5-fold stratified training CV (<code>N_train = 5,634</code>), we tested ablations removing collinear <code>TotalCharges</code> or near-zero-signal <code>gender</code>. Removing <code>TotalCharges</code> reduced Logistic Regression CV F1 (<code>0.5928 &rarr; 0.5878</code>) and ROC-AUC (<code>0.8460 &rarr; 0.8448</code>) because <code>TotalCharges &approx; tenure &times; MonthlyCharges</code> supplies nonlinear curvature to a linear log-odds boundary, whereas removing <code>gender</code> lowered KNN CV F1 (<code>0.6001 &rarr; 0.5894</code>). We therefore retain all <strong>19 cleaned attributes (23 encoded features)</strong> across both model families. For KNN, sweeping odd <code>K &isin; {3..51}</code> on training CV (Figure 7) illustrates the classic bias-variance trade-off: small <code>K = 3</code> overfits local noise (<code>CV F1 = 0.5163</code>, <code>AUC = 0.7423</code>), performance peaks at <strong><code>K = 31</code></strong> (<code>CV F1 = 0.6001</code>, <code>Recall = 0.5719</code>, <code>AUC = 0.8356</code>), and larger <code>K = 51</code> oversmooths minority pockets (<code>F1 = 0.5964</code>).</p>
+
+  <div class="fig-grid-2">
+    <figure>
+      <img src="../outputs/figures/fig7_knn_k_selection.png" alt="Figure 7: KNN K Selection" />
+      <figcaption><strong>Figure 7:</strong> 5-fold training CV curve justifying <code>K = 31</code> (peak F1 = 0.6001) without touching the held-out test set.</figcaption>
+    </figure>
+    <div>
+      <h3 style="margin-top:0;">6.2 Held-Out Test Evaluation (<code>N_test = 1,409</code>)</h3>
+      <p style="font-size:8.2pt;">Each finalized pipeline was refit once on all <code>5,634</code> training rows and evaluated once on the untouched <code>1,409</code>-row test set (<code>1,035</code> retained, <code>374</code> churned). Alongside default Logistic Regression and tuned KNN (<code>K = 31</code>), we evaluate an imbalance-aware <strong>Logistic Regression (<code>class_weight="balanced"</code>)</strong> variant weighting minority errors inversely to class frequency (~<code>2.77&times;</code>) and a <strong>Dummy Majority-Class</strong> anchor.</p>
+      <div class="callout warn" style="margin-top:6px;">
+        <strong>Why Accuracy Misleads Here:</strong> Balanced Logistic Regression has <code>74.02%</code> accuracy—barely <code>+0.56pp</code> above the useless <code>73.46%</code> dummy baseline—yet catches <strong>78.61% of all churners (294/374)</strong> and achieves the <strong>highest F1-score (0.6164)</strong>!
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:27%;">Model (Evaluated Once on Held-Out Test Set)</th>
+        <th class="num">Accuracy</th>
+        <th class="num">Precision</th>
+        <th class="num">Recall</th>
+        <th class="num">F1-Score</th>
+        <th class="num">ROC-AUC</th>
+        <th class="num">PR-AUC</th>
+        <th class="num">TN</th>
+        <th class="num">FP</th>
+        <th class="num">FN</th>
+        <th class="num">TP</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Dummy (Majority Class Baseline)</td><td class="num">0.7346</td><td class="num">0.0000</td><td class="num">0.0000</td><td class="num">0.0000</td><td class="num">0.5000</td><td class="num">0.2654</td><td class="num">1,035</td><td class="num">0</td><td class="num">374</td><td class="num">0</td></tr>
+      <tr class="highlight"><td><strong>Logistic Regression (Default)</strong></td><td class="num"><strong>0.8055</strong></td><td class="num"><strong>0.6582</strong></td><td class="num">0.5561</td><td class="num">0.6029</td><td class="num"><strong>0.8422</strong></td><td class="num"><strong>0.6351</strong></td><td class="num">927</td><td class="num">108</td><td class="num">166</td><td class="num">208</td></tr>
+      <tr class="highlight"><td><strong>Logistic Regression (Balanced)</strong></td><td class="num">0.7402</td><td class="num">0.5069</td><td class="num"><strong>0.7861</strong></td><td class="num"><strong>0.6164</strong></td><td class="num">0.8419</td><td class="num">0.6341</td><td class="num">749</td><td class="num">286</td><td class="num"><strong>80</strong></td><td class="num"><strong>294</strong></td></tr>
+      <tr><td>KNN (<code>K = 31</code>, StandardScaler)</td><td class="num">0.7956</td><td class="num">0.6236</td><td class="num">0.5802</td><td class="num">0.6011</td><td class="num">0.8327</td><td class="num">0.6186</td><td class="num">904</td><td class="num">131</td><td class="num">157</td><td class="num">217</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="../outputs/figures/fig8_confusion_matrices.png" alt="Figure 8: Confusion Matrices" />
+    <figcaption><strong>Figure 8:</strong> Held-out test confusion matrices (N = 1,409). Switching Logistic Regression from Default to Balanced cuts missed churners (FN) by more than half (166 &rarr; 80), recovering 86 churners at the cost of 178 additional false alarms.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../outputs/figures/fig9_roc_and_coefficients.png" alt="Figure 9: ROC Curves and Drivers" />
+    <figcaption><strong>Figure 9:</strong> Left: Test ROC curves—Logistic Regression (AUC = 0.8422) consistently dominates KNN (AUC = 0.8327) across thresholds. Right: Top standardized log-odds drivers from training-fitted Logistic Regression.</figcaption>
+  </figure>
+
+  <h3>6.3 Model Comparison &amp; Business Priority Alignment</h3>
+  <p><strong>Logistic Regression outperforms KNN</strong> on ranking quality (<code>ROC-AUC 0.8422</code> vs. <code>0.8327</code>; <code>PR-AUC 0.6351</code> vs. <code>0.6186</code>), interpretability (explicit odds ratios per feature), inference latency, and flexible threshold calibration—showing that churn risk across static billing attributes is predominantly additive. Between the two Logistic Regression operating points, <strong>the superior choice depends directly on retention economics</strong>: when outreach is inexpensive (automated email/SMS loyalty offer or fee waiver), <strong>Logistic Regression (Balanced)</strong> is optimal because catching <code>78.6%</code> of churners preserves substantially more recurring revenue than the modest cost of <code>286</code> false alarms. Conversely, when retention requires expensive live specialist calls or generous hardware discounts, <strong>Logistic Regression (Default)</strong> (or a top-decile risk threshold) protects budget with <code>65.8%</code> precision.</p>
+
+  <!-- ======================== MODULE 6 ======================== -->
+  <h2>7. Minority-Class Error Analysis, Trade-offs &amp; Recommendation (Module 6)</h2>
+
+  <h3>7.1 Minority-Class Error Profile &amp; Documented Failure Case</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Test Quadrant (LogReg Default)</th>
+        <th class="num">Count</th>
+        <th class="num">Med. Tenure</th>
+        <th class="num">Med. Monthly</th>
+        <th class="num">Med. Total</th>
+        <th class="num">% Month-to-Month</th>
+        <th class="num">% 1–2 Yr Contract</th>
+        <th class="num">% Fiber Optic</th>
+        <th class="num">Avg Pred Prob</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>TP (Caught Churner)</strong></td><td class="num">208</td><td class="num">4.0 mo</td><td class="num">$79.88</td><td class="num">$330.05</td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>0.0%</strong></td><td class="num">88.0%</td><td class="num">0.655</td></tr>
+      <tr class="highlight"><td><strong>FN (Missed Churner)</strong></td><td class="num">166</td><td class="num"><strong>17.5 mo</strong></td><td class="num">$60.38</td><td class="num"><strong>$1,173.80</strong></td><td class="num">72.9%</td><td class="num"><strong>27.1%</strong></td><td class="num">41.6%</td><td class="num">0.279</td></tr>
+      <tr><td><strong>FP (False Alarm)</strong></td><td class="num">108</td><td class="num">8.0 mo</td><td class="num">$80.08</td><td class="num">$604.45</td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>0.0%</strong></td><td class="num">89.8%</td><td class="num">0.624</td></tr>
+      <tr><td><strong>TN (Correctly Retained)</strong></td><td class="num">927</td><td class="num">43.0 mo</td><td class="num">$59.10</td><td class="num">$1,782.40</td><td class="num">36.2%</td><td class="num">63.8%</td><td class="num">28.5%</td><td class="num">0.137</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout alert">
+    <strong>Documented Failure Case — Structural Blindness to Long-Tenure &amp; Multi-Year Churners:</strong> Under Logistic Regression (Default), <strong>100.0% of all predicted churners</strong> (<code>208</code> TPs and <code>108</code> FPs) are Month-to-month accounts, leaving <strong>every One-year and Two-year churner in the test set</strong> (<code>27.1%</code> of all <code>166</code> FNs = 45 accounts) completely undetected. Even across <em>all three</em> models simultaneously (LR Default, LR Balanced, and KNN <code>K=31</code>), <strong>80 actual churners are missed</strong>—including high-value loyal subscribers such as a <strong>72-month Two-year DSL account</strong> (<code>$92.45/mo</code>, <code>$6,440.25</code> lifetime spend, <code>OnlineSecurity=Yes</code>, <code>TechSupport=Yes</code>, autopay, predicted risk = <strong>1.01%</strong>) and a <strong>67-month Two-year Fiber optic account</strong> (<code>$108.75/mo</code>, <code>$7,156.20</code> lifetime spend, predicted risk = <strong>5.09%</strong>). <em>Root cause:</em> this static snapshot contains zero temporal event telemetry (recent outages, billing disputes, support-ticket spikes, or upcoming contract expiration windows), making a dissatisfied 72-month customer indistinguishable from loyal peers until cancellation.
+  </div>
+
+  <div class="callout warn">
+    <strong>Documented Surprising Finding — Multicollinearity Sign Reversal:</strong> In univariate EDA (Figure 5), <code>MonthlyCharges</code> correlates <em>positively</em> with churn (<code>r = +0.19</code>) and <code>TotalCharges</code> correlates <em>negatively</em> (<code>r = -0.20</code>). Yet inside multivariate Logistic Regression (Figure 9), <strong>both signs flip</strong>: <code>TotalCharges</code> becomes the <strong>second-strongest positive standardized coefficient (<code>+0.52</code>)</strong> while <code>MonthlyCharges</code> turns <strong>negative (<code>-0.30</code>)</strong>. Because <code>InternetService = Fiber optic</code> (<code>+1.05</code>) and streaming add-ons absorb the high-churn price tiers, conditional <code>MonthlyCharges</code> reflects protective add-ons (<code>OnlineSecurity -0.37</code>, <code>TechSupport -0.33</code>), while <code>TotalCharges</code> absorbs nonlinear tenure deceleration when <code>tenure</code> (<code>-1.25</code>) is held fixed. Treating raw regression weights as causal pricing advice ("raise monthly prices to cut churn!") would severely mislead management.
+  </div>
+
+  <h3>7.2 Prediction vs. Causal Inference &amp; Data Limitations</h3>
+  <ul>
+    <li><strong>Prediction &ne; Causation:</strong> Our Logistic Regression model accurately <em>ranks</em> who is likely to leave (<code>ROC-AUC = 0.8422</code>), which answers <em>who to target</em>—but cannot guarantee <em>which intervention causes retention</em>. Observational associations (such as <code>Electronic check</code> vs. autopay) must be validated via randomized controlled retention trials (A/B tests) measuring incremental uplift.</li>
+    <li><strong>Key Data Limitations:</strong> (1) Single-month cross-sectional snapshot with no usage logs, call drops, network speed metrics, support tickets, or contract renewal dates; (2) <code>18</code> feature-identical customer pairs with contradictory churn labels proving irreducible noise; (3) synthetic IBM educational sample whose exact base rates and price tiers require recalibration on live operator CRM data before production deployment; and (4) linear baseline assumptions (no explicit interaction terms or nonlinear gradient-boosted trees, intentionally deferred for baseline transparency).</li>
+  </ul>
+
+  <h3>7.3 Evidence-Based Recommendation &amp; Actionable Insights</h3>
+  <ol>
+    <li><strong>Deploy Logistic Regression (<code>ROC-AUC = 0.8422</code>) as a Tiered Scoring Baseline:</strong> Implement the leakage-safe <code>scikit-learn</code> pipeline (Strategy A) with two operational thresholds aligned to cost: (a) <strong>High-Recall Tier</strong> (<code>class_weight="balanced"</code> / lower cutoff, capturing <code>78.6%</code> of churners, <code>FN = 80</code>) triggering low-cost automated retention offers; and (b) <strong>High-Precision Tier</strong> (default <code>p &ge; 0.50</code>, <code>65.8%</code> precision) routing top-risk, high-MRR subscribers to live retention agents.</li>
+    <li><strong>Actionable EDA Insight 1 — Urgent Focus on <code>Month-to-month &times; Fiber optic</code> (<code>54.6%</code> churn, <code>n = 2,128</code>):</strong> This single segment accounts for over half of all churners. Conduct a technical service-quality and competitor-pricing audit on Fiber optic plans, and launch an A/B-tested <strong>first-90-day onboarding &amp; contract-migration offer</strong> (incentivizing 1-year migration with complimentary <code>TechSupport</code> / <code>OnlineSecurity</code>, segments linked to <code>15.2%</code> and <code>14.6%</code> churn vs. <code>31.2%–31.3%</code> without them).</li>
+    <li><strong>Actionable EDA Insight 2 — Billing-Friction Pilot &amp; Temporal Telemetry Roadmap:</strong> Run a randomized pilot offering small bill credits for migrating <code>Electronic check</code> subscribers (<code>45.3%</code> churn, <code>n = 2,365</code>) to automatic bank/card payments (<code>15.2%–16.7%</code> churn) to test causal retention uplift. Simultaneously, instrument CRM pipelines with <strong>temporal operational features</strong> (support ticket counts, outage exposure, days-to-contract-renewal) to eliminate the model's current blind spot on high-value multi-year accounts.</li>
+  </ol>
+
+  <!-- ======================== REFERENCES ======================== -->
+  <div class="refs">
+    <h2>8. References &amp; Reproducibility</h2>
+    <ol>
+      <li>Chapman, P., Clinton, J., Kerber, R., Khabaza, T., Reinartz, T., Shearer, C., &amp; Wirth, R. (2000). <em>CRISP-DM 1.0: Step-by-step data mining guide</em>. SPSS Inc.</li>
+      <li>Chawla, N. V., Bowyer, K. W., Hall, L. O., &amp; Kegelmeyer, W. P. (2002). SMOTE: Synthetic Minority Over-sampling Technique. <em>Journal of Artificial Intelligence Research</em>, 16, 321–357.</li>
+      <li>He, H., &amp; Garcia, E. A. (2009). Learning from Imbalanced Data. <em>IEEE Transactions on Knowledge and Data Engineering</em>, 21(9), 1263–1284.</li>
+      <li>IBM Corporation. <em>Telco Customer Churn Sample Dataset</em> (<code>Telco-Customer-Churn.csv</code>). Official GitHub Repository: <code>https://github.com/IBM/telco-customer-churn-on-icp4d</code> (Apache License 2.0).</li>
+      <li>James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2021). <em>An Introduction to Statistical Learning: with Applications in R</em> (2nd ed.). Springer.</li>
+      <li>Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., ... &amp; Duchesnay, E. (2011). Scikit-learn: Machine Learning in Python. <em>Journal of Machine Learning Research</em>, 12, 2825–2830.</li>
+      <li>Saito, T., &amp; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. <em>PLoS ONE</em>, 10(3), e0118432.</li>
+    </ol>
+    <p style="font-size:7.9pt; margin-top:4px;"><strong>Reproducibility Artifacts:</strong> Full executed notebook (<code>notebooks/telco_churn_analysis.ipynb</code>), modular scripts (<code>src/</code>), pinned <code>requirements.txt</code>, dataset fetch script, and exported CSV metrics/figures are archived at <a href="https://github.com/Abbas-coding/ds-ccp">https://github.com/Abbas-coding/ds-ccp</a>. Narrated demonstration video (3–5 min): <em>[Insert Video Link Here]</em>.</p>
+  </div>
+
+</body>
+</html>

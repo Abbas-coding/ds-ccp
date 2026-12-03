@@ -22,7 +22,11 @@ Raw data files are excluded from Git tracking and acquired reproducibly using th
 ├── outputs/
 │   ├── figures/              # Saved EDA & model evaluation charts (300 DPI PNGs)
 │   └── metrics/              # Saved audit, preprocessing, EDA & test evaluation tables
-├── report/                   # Final PDF report & demo script (upcoming)
+├── report/
+│   ├── CSC487_CCP_Telecom_Churn_Report.pdf  # Final 8-page PDF report (<=10 pages)
+│   ├── build_pdf.py                         # Reproducible HTML-to-PDF compiler
+│   ├── demo_script.md                       # 3–5 min narrated demonstration script
+│   └── report.html                          # Editable source for the PDF report
 ├── src/
 │   ├── audit.py              # Data quality audit & data dictionary generator
 │   ├── fetch_data.py         # Dataset download & SHA-256 verification script
@@ -61,6 +65,23 @@ python -m src.audit
 python -m src.preprocessing
 ```
 
+### 4. Rebuild the PDF report (optional)
+
+After filling in your Name, Enrollment ID, and narrated demo video link in [`report/report.html`](report/report.html), regenerate the PDF via:
+
+```bash
+python report/build_pdf.py
+```
+
+## Key Held-Out Test Results (`N_test = 1,409`; 374 Churners)
+
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Dummy (Majority Class) | 0.7346 | 0.0000 | 0.0000 | 0.0000 | 0.5000 | 0.2654 |
+| **Logistic Regression (Default)** | **0.8055** | **0.6582** | 0.5561 | 0.6029 | **0.8422** | **0.6351** |
+| **Logistic Regression (Balanced)** | 0.7402 | 0.5069 | **0.7861** | **0.6164** | 0.8419 | 0.6341 |
+| **KNN (`K = 31`, StandardScaler)** | 0.7956 | 0.6236 | 0.5802 | 0.6011 | 0.8327 | 0.6186 |
+
 ## Milestones
 
 - [x] Milestone 1: Repository initialization & `.gitignore`
@@ -68,4 +89,4 @@ python -m src.preprocessing
 - [x] Milestone 3: Data quality audit, train/test split & preprocessing comparison
 - [x] Milestone 4: Exploratory data analysis & visual evidence
 - [x] Milestone 5: Baseline modeling (Logistic Regression & KNN) & error analysis
-- [ ] Milestone 6: Notebook polish, PDF report & narrated demo script
+- [x] Milestone 6: Notebook polish, PDF report & narrated demo script
